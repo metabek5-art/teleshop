@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil — STAYL.UZ</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/animations.css" />
+  <link rel="stylesheet" href="./assets/css/responsive.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-logo"><span class="logo-mark">S</span><span>STAYL.UZ</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="./index.html" data-i18n="home">Bosh sahifa</a>
+        <a href="./products.html" data-i18n="allProducts">Barcha krossovkalar</a>
+        <a href="./products.html?category=erkaklar" data-i18n="men">Erkaklar</a>
+        <a href="./products.html?category=ayollar" data-i18n="women">Ayollar</a>
+        <a href="./products.html?category=bolalar" data-i18n="kids">Bolalar</a>
+        <a href="./products.html?discount=true" data-i18n="discounts">Chegirmalar</a>
+        <a href="./about.html" data-i18n="about">Biz haqimizda</a>
+        <a href="./contact.html" data-i18n="contact">Aloqa</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="./favorites.html" class="icon-btn">❤️ <span id="favCount">0</span></a>
+        <a href="./cart.html" class="icon-btn">🛒 <span id="cartCount">0</span></a>
+        <select id="langSelect"><option value="uz">🇺🇿 O‘zbek</option><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option></select>
+        <button type="button" id="themeToggle" class="icon-btn">🌙</button>
+        <a href="./login.html" class="btn-ghost" data-i18n="login">Kirish</a>
+        <a href="./register.html" class="btn-primary" data-i18n="register">Ro'yxatdan o'tish</a>
+      </div>
+    </div>
+  </header>
+<main class="container section-block"><h1>Profil</h1><div id="profileBox" style="margin-top:16px;"></div></main><script type="module">import { getSession, logoutUser } from "./assets/js/auth.js"; const s = getSession(); const box = document.getElementById("profileBox"); if(!s){ box.innerHTML = '<p>Avval tizimga kiring: <a href="./login.html" class="btn-primary">Kirish</a></p>'; } else { box.innerHTML = `<p>Email: <strong>${s.user?.email || ""}</strong></p><button id="outBtn" class="btn-ghost" style="margin-top:12px;">Chiqish</button>`; document.getElementById("outBtn").onclick = () => { logoutUser(); location.reload(); }; }</script>
+  <script type="module">
+    import { applyTranslations, getLang, setLang } from "./assets/js/language.js";
+    import { applyTheme, toggleTheme } from "./assets/js/theme.js";
+    import { getCart, getFavorites } from "./assets/js/cart.js";
+    applyTheme(); applyTranslations();
+    const c = document.getElementById("cartCount"); if(c) c.textContent = String(getCart().reduce((a,b)=>a+b.qty,0));
+    const f = document.getElementById("favCount"); if(f) f.textContent = String(getFavorites().length);
+    const ls = document.getElementById("langSelect"); if(ls){ ls.value = getLang(); ls.onchange = e => setLang(e.target.value); }
+    document.getElementById("themeToggle")?.addEventListener("click", () => toggleTheme());
+  </script>
+</body>
+</html>
